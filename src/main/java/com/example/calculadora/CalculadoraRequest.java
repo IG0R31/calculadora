@@ -1,36 +1,24 @@
 package com.example.calculadora;
 
 public class CalculadoraRequest {
-    private double operacao1;
-    private double operacao2;
+    private int operando1;
+    private int operando2;
     private String operador;
 
-    public CalculadoraRequest(){}
+    public CalculadoraRequest() {}
 
-    public CalculadoraRequest(double operacao1, double operacao2, String operador) {
-        this.operacao1 = operacao1;
-        this.operacao2 = operacao2;
+    public CalculadoraRequest(int operando1, int operando2, String operador) {
+        this.operando1 = operando1;
+        this.operando2 = operando2;
         this.operador = operador;
     }
 
-    //aplicando getters e setters
-    public double getOperacao1() {
-        return operacao1;
-    }
-    public void setOperacao1(double operacao1) {
-        this.operacao1 = operacao1;
-    }
-    public double getOperacao2() {
-        return operacao2;
-    }
-    public void setOperacao2(double operacao2) {
-        this.operacao2 = operacao2;
-    }
-    public String getOperador() {
-        return operador;
-    }
-    public void setOperador(String operador) {
-        this.operador = operador;
-    }
-  
+    public int getOperando1() { return operando1; }
+    public void setOperando1(int operando1) { this.operando1 = operando1; }
+    
+    public int getOperando2() { return operando2; }
+    public void setOperando2(int operando2) { this.operando2 = operando2; }
+    
+    public String getOperador() { return operador; }
+    public void setOperador(String operador) { this.operador = operador; }
 }

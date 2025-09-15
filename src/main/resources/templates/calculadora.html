@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora</title>
+</head>
+<body>
+    <h1>Calculadora Web</h1>
+    
+    <!-- CORREÇÃO AQUI: usar th:action com a URL completa -->
+    <form method="post" th:action="@{/calculadora/calcular}">
+        <input type="number" name="operando1" th:value="${operando1}" required placeholder="Número 1">
+        
+        <select name="operador">
+            <option value="somar">+ Soma</option>
+            <option value="subtrair">- Subtração</option>
+            <option value="multiplicar">* Multiplicação</option>
+            <option value="dividir">/ Divisão</option>
+        </select>
+        
+        <input type="number" name="operando2" th:value="${operando2}" required placeholder="Número 2">
+        
+        <button type="submit">Calcular</button>
+    </form>
+
+    <div th:if="${resultado}">
+        <h3>Resultado: <span th:text="${resultado}"></span></h3>
+    </div>
+    
+    <div th:if="${erro}">
+        <h3 style="color: red;">Erro: <span th:text="${erro}"></span></h3>
+    </div>
+</body>
+</html>

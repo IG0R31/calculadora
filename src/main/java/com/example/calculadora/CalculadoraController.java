@@ -1,34 +1,55 @@
 package com.example.calculadora;
 
-import uel.br.calculadora.model.CalculadoraRequest;
-import uel.br.calculadora.model.CalculadoraService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-@RestController
+@Controller
 @RequestMapping("/calculadora")
 public class CalculadoraController {
 
     @Autowired
-    private CalculadoraService calculadoraService;a
+    private CalculadoraService calculadoraService;
 
     @GetMapping
-    public String calcularGet(@RequestParam int operando1, @RequestParam int operando2, @RequestParam String operador) {
-    try {
-            int resultado = calculadoraService.calcular(operando1, operando2, operador);
-            return "<html><body><h1>O resultado é igual a: " + resultado + "</h1></body></html>";
-        } catch (Exception e) {
-            return "<html><body><h1>Erro: " + e.getMessage() + "</h1></body></html>";
-        }
+    public String mostrarCalculadora(Model model) {
+        model.addAttribute("resultado", "");
+        model.addAttribute("operando1", "");
+        model.addAttribute("operando2", "");
+        model.addAttribute("operador", "+");
+        return "calculadora";
     }
 
-    @PostMapping
-    public String calcularPost(@RequestBody CalculadoraRequest request){
-        try{
-            int resultado = calculadoraService.calcular(request.getOperando1(), request.getOperacao2, request.getOperador());
-            return "<html><body><h1>O resultado é igual a: " + e.getMessage() + "</h1></body></html>";
+    @PostMapping("/calcular")
+    public String calcular(@RequestParam int operando1,
+                          @RequestParam int operando2,
+                          @RequestParam String operador,
+                          Model model) {
+        try {
+            int resultado = calculadoraService.calcular(operando1, operando2, operador);
+            model.addAttribute("resultado", "Resultado: " + resultado);
         } catch (Exception e) {
-            return "<html><body><h1>Erro: " + e.getMessage() + "</h1><body</html>"
+            model.addAttribute("resultado", "Erro: " + e.getMessage());
         }
-    }   
+        
+        model.addAttribute("operando1", operando1);
+        model.addAttribute("operando2", operando2);
+        model.addAttribute("operador", operador);
+        
+        return "calculadora";
+    }
+
+    @PostMapping("/api/calcular")
+    @ResponseBody
+    public String calcularApi(@RequestParam int operando1,
+                             @RequestParam int operando2,
+                             @RequestParam String operador) {
+        try {
+            int resultado = calculadoraService.calcular(operando1, operando2, operador);
+            return String.valueOf(resultado);
+        } catch (Exception e) {
+            return "Erro: " + e.getMessage();
+        }
+    }
 }
